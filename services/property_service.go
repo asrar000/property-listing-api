@@ -82,7 +82,7 @@ func transformToPropertyItem(external *ExternalPropertyResponse) *models.Propert
 		}
 	}
 	
-	// Build amenities map
+	// Build amenities map (unsorted - in original order)
 	amenities := make(map[string]string)
 	for i, amenity := range external.AmenityCategories {
 		amenities[strconv.Itoa(i+1)] = amenity
@@ -96,10 +96,12 @@ func transformToPropertyItem(external *ExternalPropertyResponse) *models.Propert
 		}
 	}
 	
-	// Find slug from categories
+	// Find slug from categories (use last category's slug)
 	slug := ""
+	propertySlug := ""
 	if len(categories) > 0 {
 		slug = categories[len(categories)-1].Slug
+		propertySlug = slug // Set PropertySlug to the last category slug
 	}
 	
 	return &models.PropertyItem{
@@ -128,7 +130,7 @@ func transformToPropertyItem(external *ExternalPropertyResponse) *models.Propert
 			IsPetFriendly:          isPetFriendly,
 			MinStay:                external.MinStay,
 			PropertyName:           external.PropertyName,
-			PropertySlug:           external.PropertySlug,
+			PropertySlug:           propertySlug, // Use the last category slug
 			PropertyType:           external.PropertyType,
 			PropertyTypeCategoryId: external.PropertyTypeCategory,
 			RoomSize:               external.RoomSizeSqft,
