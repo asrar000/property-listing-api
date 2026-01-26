@@ -467,9 +467,6 @@ httpport = 9090
 - **No Sensitive Logging**: API keys are masked in logs
 - **Error Messages**: Don't expose internal implementation details
 
-## License
-
-MIT License
 
 ## Support
 
@@ -479,13 +476,3 @@ For issues or questions:
 3. Test external services independently
 4. Review the troubleshooting section
 
-## Changelog
-
-### Version 1.0.0 (Current)
-- Initial release
-- Property listing by location
-- API key authentication
-- Data transformation and normalization
-- Health check endpoint
-- Comprehensive error handling
-- Structured logging
